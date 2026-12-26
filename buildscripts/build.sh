@@ -86,4 +86,9 @@ cp "$SCRIPT_DIR/../i2p.i2p.jpackage-build/LICENSE.txt" license/I2P.txt
 mkdir -p "$SCRIPT_DIR"/build/I2P
 cp -rv "$SCRIPT_DIR"/I2P/* "$SCRIPT_DIR"/build/I2P
 cp -rv src/I2P/config build/I2P/config
-zip -r I2P-Prebuilt.zip build/I2P/
+if command -v zip > /dev/null; then
+  zip -r I2P-Prebuilt.zip build/I2P/
+else
+  # no zip on the GitHub Windows runners, but the JDK can write one
+  "$JAVA_HOME"/bin/jar -cMf I2P-Prebuilt.zip build/I2P
+fi
