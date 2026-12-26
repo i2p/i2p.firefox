@@ -16,7 +16,8 @@ jobs:
   nsis:
     runs-on: windows-latest
     env:
-      GITHUB_TAG: ${{ github.ref_name }}
+      # on a pull request ref_name is "NN/merge", which is no good in a file name
+      GITHUB_TAG: ${{ github.base_ref || github.ref_name }}
     steps:
       - uses: Vampire/setup-wsl@v3
         with:
