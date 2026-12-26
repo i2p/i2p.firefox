@@ -6,8 +6,6 @@ on:
     branches:
       - main
       - master
-  schedule:
-    - cron: '0 0 * * *' # Every day at midnight UTC
   workflow_dispatch:
   pull_request: # build only, the sign jobs are skipped
 
