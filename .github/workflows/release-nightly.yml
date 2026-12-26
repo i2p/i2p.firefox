@@ -71,7 +71,13 @@ jobs:
           workflow: ant.yml
           if_no_artifact_found: fail
       # remove .zip file extension
-      - run: for f in *.zip; do unzip "$f"; rm "$f"; done
+      # signed and unsigned artifacts hold files with the same name, so unpack
+      # the unsigned ones first and let the signed ones replace them
+      - run: |
+          for f in *unsigned*.zip *.zip; do
+            [ -f "$f" ] || continue
+            unzip -o "$f"; rm "$f"
+          done
       - run: echo "" | tee -a changelog.txt
       - run: echo "## Checksums" | tee -a changelog.txt
       - run: echo "" | tee -a changelog.txt

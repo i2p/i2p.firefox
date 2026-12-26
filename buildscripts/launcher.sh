@@ -122,7 +122,8 @@ fi
 
 if [ ! -d "$SCRIPT_DIR/src/I2P/config/plugins/i2pfirefox" ]; then
   mkdir -p "$SCRIPT_DIR/src/I2P/config/plugins/"
-  unzip "$SCRIPT_DIR/build/i2pfirefox.zip" -d "$SCRIPT_DIR/src/I2P/config/plugins/"
+  # jar comes with the JDK; unzip is not available on the GitHub Windows runners
+  (cd "$SCRIPT_DIR/src/I2P/config/plugins/" && jar xf "../../../../build/i2pfirefox.zip")
   rm -rf "$SCRIPT_DIR/src/I2P/config/plugins/i2pfirefox"
   mv "$SCRIPT_DIR/src/I2P/config/plugins/plugin" "$SCRIPT_DIR/src/I2P/config/plugins/i2pfirefox"
 fi

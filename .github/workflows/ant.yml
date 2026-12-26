@@ -9,6 +9,7 @@ on:
   schedule:
     - cron: '0 0 * * *' # Every day at midnight UTC
   workflow_dispatch:
+  pull_request: # build only, the sign jobs are skipped
 
 jobs:
 
@@ -35,7 +36,7 @@ jobs:
           java-version: 'latest'
           distribution: 'temurin'
       - name: build with script
-        run: bash -c "./buildscripts/unsigned.sh; ls *.exe"
+        run: bash -c "./buildscripts/unsigned.sh && ls *.exe"
       - name: Upload archived copy of I2P router source embedded in the build
         uses: actions/upload-artifact@v4
         with:
@@ -62,7 +63,7 @@ jobs:
           java-version: 'latest'
           distribution: 'temurin'
       - name: build with script
-        run: bash -c "./buildscripts/exe.sh; ls *.exe"
+        run: bash -c "./buildscripts/exe.sh && ls *.exe"
       - name: Upload I2P-Easy-Install-Bundle-unsigned.exe
         uses: actions/upload-artifact@v4
         with:
@@ -79,7 +80,7 @@ jobs:
           java-version: 'latest'
           distribution: 'temurin'
       - name: build with script
-        run: bash -c "./buildscripts/msi.sh; ls *.msi"
+        run: bash -c "./buildscripts/msi.sh && ls *.msi"
       - name: Upload I2P-Easy-Install-Bundle-unsigned.msi
         uses: actions/upload-artifact@v4
         with:
@@ -88,6 +89,7 @@ jobs:
 
   sign-nsis:
     needs: nsis
+    if: github.event_name != 'pull_request'
     runs-on: [self-hosted, Windows, X64]
     steps:
       - uses: actions/checkout@v4
@@ -113,6 +115,7 @@ jobs:
 
   sign-exe:
     needs: buildjpackagexe
+    if: github.event_name != 'pull_request'
     runs-on: [self-hosted, Windows, X64]
     steps:
       - uses: actions/checkout@v4
@@ -138,6 +141,7 @@ jobs:
 
   sign-msi:
     needs: buildjpackagmsi
+    if: github.event_name != 'pull_request'
     runs-on: [self-hosted, Windows, X64]
     steps:
       - uses: actions/checkout@v4
@@ -184,7 +188,7 @@ jobs:
           java-version: 'latest'
           distribution: 'temurin'
       - name: build with script
-        run: bash -c "./buildscripts/zip.sh; ls -d * */* "
+        run: bash -c "./buildscripts/zip.sh && ls -d I2P-windows-portable.zip"
       - name: Upload I2P-windows-portable.zip
         uses: actions/upload-artifact@v4
         with:
